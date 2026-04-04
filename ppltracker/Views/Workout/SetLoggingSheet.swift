@@ -30,7 +30,7 @@ struct SetLoggingSheet: View {
             VStack(spacing: 0) {
                 // Header
                 HStack {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 3) {
                         Text(exercise.name(for: workoutDay.equipmentModeEnum ?? .dumbbell))
                             .font(.displaySmall)
                             .foregroundStyle(Color.textPrimary)
@@ -44,16 +44,16 @@ struct SetLoggingSheet: View {
                         Text("lb").tag(false)
                     }
                     .pickerStyle(.segmented)
-                    .frame(width: 88)
+                    .frame(width: 100)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
                 .padding(.bottom, 16)
 
-                Divider()
+                Color.separator.frame(height: 1)
 
                 ScrollView {
-                    VStack(spacing: 8) {
+                    VStack(spacing: 10) {
                         ForEach(entries.indices, id: \.self) { i in
                             SetRow(
                                 index: i,
@@ -69,31 +69,33 @@ struct SetLoggingSheet: View {
                         Toggle("Track RPE", isOn: $showRPE.animation())
                             .font(.bodySmall)
                             .foregroundStyle(Color.textSecondary)
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal, 24)
                             .padding(.top, 4)
                     }
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 16)
                 }
 
-                Divider()
+                Color.separator.frame(height: 1)
 
+                // Airbnb-style primary dark button
                 Button(action: save) {
                     Text("Save Sets")
-                        .font(.bodySemibold)
+                        .font(.uiMedium)
                         .foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(accentColor)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .background(Color.textPrimary)
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 24)
                 .padding(.vertical, 16)
             }
-            .background(Color.appBackground)
+            .background(Color.white)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
+                        .font(.bodySemibold)
                         .foregroundStyle(Color.textSecondary)
                 }
             }
@@ -182,7 +184,7 @@ private struct SetRow: View {
                 Text("Set \(index + 1)")
                     .font(.monoSmall)
                     .foregroundStyle(Color.textTertiary)
-                    .frame(width: 40, alignment: .leading)
+                    .frame(width: 44, alignment: .leading)
 
                 HStack(spacing: 4) {
                     TextField("0", value: $entry.weightDisplay, format: .number)
@@ -192,9 +194,9 @@ private struct SetRow: View {
                         .frame(width: 64)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 8)
-                        .padding(.vertical, 6)
-                        .background(Color(hex: "#F3F4F6"))
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(.vertical, 8)
+                        .background(Color.surfaceSecondary)
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
 
                     Text(isKg ? "kg" : "lb")
                         .font(.bodySmall)
@@ -203,12 +205,16 @@ private struct SetRow: View {
 
                 Spacer()
 
-                HStack(spacing: 8) {
+                HStack(spacing: 10) {
                     Button {
                         entry.reps = max(1, entry.reps - 1)
                     } label: {
-                        Image(systemName: "minus.circle.fill")
-                            .foregroundStyle(Color.textTertiary)
+                        Image(systemName: "minus")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(Color.textSecondary)
+                            .frame(width: 32, height: 32)
+                            .background(Color.surfaceSecondary)
+                            .clipShape(Circle())
                     }
                     .buttonStyle(.plain)
 
@@ -221,8 +227,12 @@ private struct SetRow: View {
                     Button {
                         entry.reps += 1
                     } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .foregroundStyle(accentColor)
+                        Image(systemName: "plus")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(Color.textPrimary)
+                            .frame(width: 32, height: 32)
+                            .background(Color.surfaceSecondary)
+                            .clipShape(Circle())
                     }
                     .buttonStyle(.plain)
                 }
@@ -231,27 +241,27 @@ private struct SetRow: View {
                     .font(.bodySmall)
                     .foregroundStyle(Color.textSecondary)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 24)
 
             if let ghost, let ghostDisplay = ghost.weightDisplay {
                 HStack {
-                    Text("Last time: \(String(format: "%.1f", ghostDisplay)) \(ghost.unitLabel) × \(ghost.reps) reps")
+                    Text("Last time: \(String(format: "%.1f", ghostDisplay)) \(ghost.unitLabel) \u{00d7} \(ghost.reps) reps")
                         .font(.bodySmall)
                         .foregroundStyle(Color.textTertiary)
                     Spacer()
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 24)
             }
 
             if atRepsMax {
-                HStack(spacing: 4) {
+                HStack(spacing: 6) {
                     Image(systemName: "arrow.up.circle.fill")
-                        .font(.system(size: 12))
+                        .font(.system(size: 13))
                     Text("Try adding weight next session")
                         .font(.caption)
                 }
                 .foregroundStyle(accentColor)
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 24)
             }
 
             if showRPE {
@@ -259,7 +269,7 @@ private struct SetRow: View {
                     Text("RPE")
                         .font(.monoSmall)
                         .foregroundStyle(Color.textTertiary)
-                        .frame(width: 40, alignment: .leading)
+                        .frame(width: 44, alignment: .leading)
 
                     Picker("RPE", selection: Binding(
                         get: { entry.rpe ?? 7 },
@@ -274,13 +284,15 @@ private struct SetRow: View {
 
                     Spacer()
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 24)
             }
         }
-        .padding(.vertical, 8)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .shadow(color: .black.opacity(0.02), radius: 0.5, x: 0, y: 0)
+        .shadow(color: .black.opacity(0.04), radius: 3, x: 0, y: 2)
+        .padding(.horizontal, 20)
     }
 }
 

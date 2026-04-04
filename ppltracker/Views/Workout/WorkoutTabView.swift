@@ -7,7 +7,7 @@ struct WorkoutTabView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Top tab bar: PUSH · PULL · LEGS
+            // Airbnb-style category pill bar
             HStack(spacing: 0) {
                 ForEach(WorkoutType.allCases) { day in
                     Button {
@@ -15,18 +15,17 @@ struct WorkoutTabView: View {
                             selectedDay = day
                         }
                     } label: {
-                        VStack(spacing: 6) {
+                        VStack(spacing: 8) {
                             Text(day.displayName)
-                                .font(.bodySemibold)
+                                .font(.uiMedium)
                                 .foregroundStyle(
                                     selectedDay == day
-                                        ? Color.accent(for: day)
+                                        ? Color.textPrimary
                                         : Color.textTertiary
                                 )
-                            Rectangle()
-                                .fill(selectedDay == day ? Color.accent(for: day) : Color.clear)
+                            RoundedRectangle(cornerRadius: 1.5)
+                                .fill(selectedDay == day ? Color.textPrimary : Color.clear)
                                 .frame(height: 2)
-                                .clipShape(Capsule())
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
@@ -34,9 +33,10 @@ struct WorkoutTabView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .background(Color.cardBackground)
+            .padding(.horizontal, 8)
+            .background(Color.white)
             .overlay(alignment: .bottom) {
-                Divider()
+                Color.separator.frame(height: 1)
             }
 
             // Day content

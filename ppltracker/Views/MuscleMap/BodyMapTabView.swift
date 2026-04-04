@@ -19,27 +19,27 @@ struct BodyMapTabView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
-                    // Day picker
+                VStack(spacing: 24) {
+                    // Day picker (Airbnb category-style segmented)
                     Picker("Day", selection: $selectedDay) {
                         ForEach(WorkoutType.allCases) { day in
                             Text(day.displayName).tag(day)
                         }
                     }
                     .pickerStyle(.segmented)
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 24)
                     .onChange(of: selectedDay) { _, _ in
                         selectedExerciseID = nil
                     }
 
                     // Body map card
-                    VStack(spacing: 12) {
+                    VStack(spacing: 16) {
                         Picker("Side", selection: $selectedSide) {
                             Text("Front").tag(BodySide.front)
                             Text("Back").tag(BodySide.back)
                         }
                         .pickerStyle(.segmented)
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
 
                         BodyView(gender: .male, side: selectedSide)
                             .highlight(highlightedMuscles, color: accentColor, opacity: 0.85)
@@ -47,12 +47,12 @@ struct BodyMapTabView: View {
                             .frame(height: 360)
                             .padding(.horizontal, 8)
                     }
-                    .padding(.vertical, 16)
+                    .padding(.vertical, 20)
                     .cardStyle()
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 24)
 
                     // Exercise selector
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Text("Focus Exercise")
                                 .font(.displaySmall)
@@ -64,11 +64,11 @@ struct BodyMapTabView: View {
                                         selectedExerciseID = nil
                                     }
                                 }
-                                .font(.bodySmall)
+                                .font(.bodySemibold)
                                 .foregroundStyle(accentColor)
                             }
                         }
-                        .padding(.horizontal, 20)
+                        .padding(.horizontal, 24)
 
                         ForEach(ExerciseLibrary.exercises(for: selectedDay)) { exercise in
                             let isSelected = selectedExerciseID == exercise.id
@@ -78,17 +78,20 @@ struct BodyMapTabView: View {
                                 }
                             } label: {
                                 HStack(spacing: 12) {
-                                    Circle()
-                                        .fill(isSelected ? accentColor : Color.clear)
-                                        .overlay(
-                                            Circle().stroke(
-                                                isSelected ? accentColor : Color.textTertiary,
-                                                lineWidth: 1.5
-                                            )
-                                        )
-                                        .frame(width: 10, height: 10)
+                                    // Radio button (circular control)
+                                    ZStack {
+                                        Circle()
+                                            .stroke(isSelected ? accentColor : Color.borderColor, lineWidth: 1.5)
+                                            .frame(width: 20, height: 20)
 
-                                    VStack(alignment: .leading, spacing: 2) {
+                                        if isSelected {
+                                            Circle()
+                                                .fill(accentColor)
+                                                .frame(width: 12, height: 12)
+                                        }
+                                    }
+
+                                    VStack(alignment: .leading, spacing: 3) {
                                         Text(exercise.dumbbellName)
                                             .font(.bodySemibold)
                                             .foregroundStyle(Color.textPrimary)
@@ -98,16 +101,20 @@ struct BodyMapTabView: View {
                                     }
                                     Spacer()
                                     Text(exercise.exerciseType.displayName)
-                                        .font(.monoSmall)
+                                        .font(.badge)
                                         .foregroundStyle(Color.textTertiary)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 4)
+                                        .background(Color.surfaceSecondary)
+                                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 }
                                 .padding(.horizontal, 16)
-                                .padding(.vertical, 12)
-                                .background(isSelected ? accentColor.opacity(0.06) : Color.cardBackground)
+                                .padding(.vertical, 14)
+                                .background(isSelected ? accentColor.opacity(0.04) : Color.cardBackground)
                                 .cardStyle()
                             }
                             .buttonStyle(.plain)
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal, 24)
                         }
                     }
                 }

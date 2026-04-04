@@ -7,10 +7,10 @@ struct ExerciseExpandedView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Divider()
-                .background(Color.separator)
+            Color.separator
+                .frame(height: 1)
 
-            // Stat chips
+            // Stat chips (horizontal scroll like category pills)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     StatChipView(label: "Sets", value: "\(exercise.sets)")
@@ -28,7 +28,7 @@ struct ExerciseExpandedView: View {
                 Spacer()
             }
             .padding(.horizontal, 16)
-            .padding(.bottom, 4)
+            .padding(.bottom, 8)
         }
         .padding(.top, 8)
     }

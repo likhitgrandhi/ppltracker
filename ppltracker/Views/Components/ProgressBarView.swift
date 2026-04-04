@@ -14,15 +14,15 @@ struct ProgressBarView: View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(Color(hex: "#F3F4F6"))
-                    .frame(height: 3)
+                    .fill(Color.surfaceSecondary)
+                    .frame(height: 4)
 
                 Capsule()
                     .fill(accentColor)
-                    .frame(width: geo.size.width * progress, height: 3)
+                    .frame(width: geo.size.width * progress, height: 4)
                     .animation(.easeInOut(duration: 0.3), value: progress)
             }
         }
-        .frame(height: 3)
+        .frame(height: 4)
     }
 }

@@ -21,10 +21,10 @@ struct PastDaySummaryView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 20) {
                 if let day = workoutDay {
                     // Summary header
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 6) {
                         Text(day.workoutTypeEnum?.displayName ?? "Workout")
                             .font(.displayLarge)
                             .foregroundStyle(
@@ -50,25 +50,36 @@ struct PastDaySummaryView: View {
                         }
                         .padding(.top, 8)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 20)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 24)
 
                     // Exercise list (read-only)
-                    VStack(spacing: 8) {
+                    VStack(spacing: 12) {
                         ForEach(exercises) { exercise in
                             let completed = day.completedExerciseIDs.contains(exercise.id)
                             let sets = day.loggedSets.filter { $0.exerciseID == exercise.id }
                                 .sorted { $0.setIndex < $1.setIndex }
 
-                            VStack(alignment: .leading, spacing: 8) {
-                                HStack {
-                                    Image(systemName: completed ? "checkmark.circle.fill" : "circle")
-                                        .foregroundStyle(
-                                            completed
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(spacing: 12) {
+                                    ZStack {
+                                        Circle()
+                                            .stroke(completed
                                                 ? (day.workoutTypeEnum.map { Color.accent(for: $0) } ?? .textTertiary)
-                                                : Color.textTertiary
-                                        )
-                                    VStack(alignment: .leading, spacing: 2) {
+                                                : Color.borderColor, lineWidth: 1.5)
+                                            .frame(width: 24, height: 24)
+
+                                        if completed {
+                                            Circle()
+                                                .fill(day.workoutTypeEnum.map { Color.accent(for: $0) } ?? .textTertiary)
+                                                .frame(width: 24, height: 24)
+                                            Image(systemName: "checkmark")
+                                                .font(.system(size: 11, weight: .bold))
+                                                .foregroundStyle(.white)
+                                        }
+                                    }
+
+                                    VStack(alignment: .leading, spacing: 3) {
                                         Text(exercise.name(for: mode))
                                             .font(.bodySemibold)
                                             .foregroundStyle(Color.textPrimary)
@@ -81,7 +92,7 @@ struct PastDaySummaryView: View {
 
                                 if !sets.isEmpty {
                                     ForEach(sets) { set in
-                                        HStack {
+                                        HStack(spacing: 8) {
                                             Text("Set \(set.setIndex + 1)")
                                                 .font(.monoSmall)
                                                 .foregroundStyle(Color.textTertiary)
@@ -90,30 +101,39 @@ struct PastDaySummaryView: View {
                                                     .font(.monoLarge)
                                                     .foregroundStyle(Color.textPrimary)
                                             }
-                                            Text("× \(set.reps) reps")
+                                            Text("\u{00d7} \(set.reps) reps")
                                                 .font(.monoLarge)
                                                 .foregroundStyle(Color.textSecondary)
                                             if let rpe = set.rpe {
                                                 Text("RPE \(rpe)")
                                                     .font(.monoSmall)
                                                     .foregroundStyle(Color.textTertiary)
+                                                    .padding(.horizontal, 8)
+                                                    .padding(.vertical, 3)
+                                                    .background(Color.surfaceSecondary)
+                                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                                             }
                                             Spacer()
                                         }
-                                        .padding(.leading, 30)
+                                        .padding(.leading, 36)
                                     }
                                 }
                             }
                             .padding(16)
                             .cardStyle()
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, 20)
                         }
                     }
                 } else {
-                    VStack(spacing: 8) {
-                        Image(systemName: "calendar.badge.exclamationmark")
-                            .font(.system(size: 48))
-                            .foregroundStyle(Color.textTertiary)
+                    VStack(spacing: 12) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.surfaceSecondary)
+                                .frame(width: 80, height: 80)
+                            Image(systemName: "calendar.badge.exclamationmark")
+                                .font(.system(size: 36))
+                                .foregroundStyle(Color.textTertiary)
+                        }
                         Text("No workout logged")
                             .font(.displaySmall)
                             .foregroundStyle(Color.textSecondary)

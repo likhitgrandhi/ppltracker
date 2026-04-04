@@ -7,7 +7,7 @@ struct ScheduleStripView: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 ForEach(days, id: \.self) { date in
                     DayPillView(
                         date: date,
@@ -17,7 +17,7 @@ struct ScheduleStripView: View {
                     )
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 24)
         }
     }
 }

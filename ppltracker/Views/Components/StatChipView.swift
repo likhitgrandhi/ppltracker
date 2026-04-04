@@ -5,7 +5,7 @@ struct StatChipView: View {
     let value: String
 
     var body: some View {
-        VStack(spacing: 2) {
+        VStack(spacing: 3) {
             Text(label.uppercased())
                 .font(.monoSmall)
                 .foregroundStyle(Color.textTertiary)
@@ -13,9 +13,9 @@ struct StatChipView: View {
                 .font(.bodySemibold)
                 .foregroundStyle(Color.textPrimary)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Color(hex: "#F9FAFB"))
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Color.surfaceSecondary)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }

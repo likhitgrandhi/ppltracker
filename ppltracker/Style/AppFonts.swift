@@ -1,18 +1,25 @@
 import SwiftUI
 
 extension Font {
-    // MARK: - Headings (SF Pro Display)
-    static let displayLarge  = Font.system(size: 28, weight: .bold, design: .default)
-    static let displayMedium = Font.system(size: 22, weight: .semibold, design: .default)
-    static let displaySmall  = Font.system(size: 17, weight: .semibold, design: .default)
+    // MARK: - Headings (Rounded — closest to Airbnb Cereal VF on iOS)
+    static let displayLarge  = Font.system(size: 28, weight: .bold, design: .rounded)
+    static let displayMedium = Font.system(size: 22, weight: .semibold, design: .rounded)
+    static let displaySmall  = Font.system(size: 20, weight: .semibold, design: .rounded)
 
-    // MARK: - Body (SF Pro Text)
-    static let bodyLarge     = Font.system(size: 15, weight: .regular, design: .default)
-    static let bodySemibold  = Font.system(size: 15, weight: .semibold, design: .default)
-    static let bodySmall     = Font.system(size: 12, weight: .regular, design: .default)
-    static let caption       = Font.system(size: 11, weight: .medium, design: .default)
+    // MARK: - UI Text
+    static let uiMedium     = Font.system(size: 16, weight: .medium, design: .rounded)
+    static let uiSemibold   = Font.system(size: 16, weight: .semibold, design: .rounded)
 
-    // MARK: - Monospaced (SF Mono)
+    // MARK: - Body
+    static let bodyLarge     = Font.system(size: 14, weight: .regular, design: .rounded)
+    static let bodySemibold  = Font.system(size: 14, weight: .medium, design: .rounded)
+    static let bodySmall     = Font.system(size: 13, weight: .regular, design: .rounded)
+
+    // MARK: - Small / Tags / Badges
+    static let caption       = Font.system(size: 12, weight: .regular, design: .rounded)
+    static let badge         = Font.system(size: 11, weight: .semibold, design: .rounded)
+
+    // MARK: - Monospaced (data display)
     static let monoLarge     = Font.system(size: 14, weight: .medium, design: .monospaced)
-    static let monoSmall     = Font.system(size: 8, weight: .medium, design: .monospaced)
+    static let monoSmall     = Font.system(size: 11, weight: .semibold, design: .monospaced)
 }

@@ -11,11 +11,16 @@ struct ScheduleView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    // Streak badge
-                    HStack(spacing: 10) {
-                        Image(systemName: "flame.fill")
-                            .font(.system(size: 28))
-                            .foregroundStyle(Color.pushAccent)
+                    // Streak badge (Airbnb-style prominent display)
+                    HStack(spacing: 12) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.brandAccent.opacity(0.1))
+                                .frame(width: 52, height: 52)
+                            Image(systemName: "flame.fill")
+                                .font(.system(size: 24))
+                                .foregroundStyle(Color.brandAccent)
+                        }
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(viewModel.currentStreak)")
                                 .font(.displayLarge)
@@ -26,10 +31,10 @@ struct ScheduleView: View {
                         }
                         Spacer()
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, 24)
                     .padding(.top, 8)
 
-                    // Week strip
+                    // Week strip (horizontal scroll like category pills)
                     ScheduleStripView(
                         days: days,
                         viewModel: viewModel,
@@ -39,15 +44,15 @@ struct ScheduleView: View {
                     )
                     .frame(height: 120)
 
-                    Divider()
-                        .padding(.horizontal, 20)
+                    Color.separator.frame(height: 1)
+                        .padding(.horizontal, 24)
 
                     // Schedule legend
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 10) {
                         Text("This Week's Schedule")
                             .font(.displaySmall)
                             .foregroundStyle(Color.textPrimary)
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal, 24)
 
                         ForEach(days, id: \.self) { date in
                             let type = viewModel.scheduledType(for: date)
@@ -64,27 +69,27 @@ struct ScheduleView: View {
                                             .font(.monoSmall)
                                             .foregroundStyle(Color.textTertiary)
                                         Text(WeekCalendar.dayNumber(date))
-                                            .font(.bodySemibold)
+                                            .font(.uiMedium)
                                             .foregroundStyle(isToday ? Color.textPrimary : Color.textSecondary)
                                     }
-                                    .frame(width: 36)
+                                    .frame(width: 40)
 
-                                    // Type badge
+                                    // Type badge (pill style)
                                     if let type {
                                         Text(type.displayName)
-                                            .font(.bodySemibold)
+                                            .font(.badge)
                                             .foregroundStyle(.white)
-                                            .padding(.horizontal, 10)
-                                            .padding(.vertical, 4)
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 5)
                                             .background(Color.accent(for: type))
                                             .clipShape(Capsule())
                                     } else {
                                         Text("REST")
-                                            .font(.bodySemibold)
+                                            .font(.badge)
                                             .foregroundStyle(Color.textTertiary)
-                                            .padding(.horizontal, 10)
-                                            .padding(.vertical, 4)
-                                            .background(Color(hex: "#F3F4F6"))
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 5)
+                                            .background(Color.surfaceSecondary)
                                             .clipShape(Capsule())
                                     }
 
@@ -92,17 +97,21 @@ struct ScheduleView: View {
 
                                     if completed {
                                         Image(systemName: "checkmark.circle.fill")
+                                            .font(.system(size: 20))
                                             .foregroundStyle(type.map { Color.accent(for: $0) } ?? .textTertiary)
                                     }
 
                                     Image(systemName: "chevron.right")
-                                        .font(.system(size: 12))
+                                        .font(.system(size: 11, weight: .semibold))
                                         .foregroundStyle(Color.textTertiary)
+                                        .frame(width: 28, height: 28)
+                                        .background(Color.surfaceSecondary)
+                                        .clipShape(Circle())
                                 }
                                 .padding(.horizontal, 16)
-                                .padding(.vertical, 12)
+                                .padding(.vertical, 14)
                                 .cardStyle()
-                                .padding(.horizontal, 16)
+                                .padding(.horizontal, 20)
                             }
                             .buttonStyle(.plain)
                         }

@@ -14,12 +14,12 @@ struct EquipmentToggleView: View {
                 } label: {
                     Text(m.displayName)
                         .font(.bodySemibold)
-                        .foregroundStyle(mode == m ? Color.textPrimary : Color.textTertiary)
-                        .padding(.horizontal, 16)
+                        .foregroundStyle(mode == m ? .white : Color.textSecondary)
+                        .padding(.horizontal, 20)
                         .padding(.vertical, 10)
                         .background(
                             mode == m
-                                ? accentColor.opacity(0.15)
+                                ? accentColor
                                 : Color.clear
                         )
                         .clipShape(Capsule())
@@ -27,7 +27,8 @@ struct EquipmentToggleView: View {
                 .buttonStyle(.plain)
             }
         }
-        .background(Color(hex: "#F3F4F6"))
+        .padding(3)
+        .background(Color.surfaceSecondary)
         .clipShape(Capsule())
     }
 }

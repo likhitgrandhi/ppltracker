@@ -14,17 +14,28 @@ struct ExerciseRowView: View {
         VStack(alignment: .leading, spacing: 0) {
             // Main row
             HStack(spacing: 12) {
-                // Checkbox
+                // Checkbox (circular Airbnb style)
                 Button(action: onToggleComplete) {
-                    Image(systemName: isCompleted ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 22))
-                        .foregroundStyle(isCompleted ? accentColor : Color.textTertiary)
-                        .animation(.easeInOut(duration: 0.2), value: isCompleted)
+                    ZStack {
+                        Circle()
+                            .stroke(isCompleted ? accentColor : Color.borderColor, lineWidth: 1.5)
+                            .frame(width: 24, height: 24)
+
+                        if isCompleted {
+                            Circle()
+                                .fill(accentColor)
+                                .frame(width: 24, height: 24)
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(.white)
+                        }
+                    }
+                    .animation(.easeInOut(duration: 0.2), value: isCompleted)
                 }
                 .buttonStyle(.plain)
 
                 // Exercise info
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text(exercise.name(for: equipmentMode))
                         .font(.bodySemibold)
                         .foregroundStyle(Color.textPrimary)
@@ -37,18 +48,25 @@ struct ExerciseRowView: View {
 
                 Spacer()
 
-                // Sets × Reps badge
+                // Sets x Reps badge
                 Text(exercise.setsRepsLabel)
                     .font(.monoLarge)
                     .foregroundStyle(accentColor)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(accentColor.opacity(0.08))
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
-                // Expand chevron
+                // Expand chevron (circular nav control)
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Color.textTertiary)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color.textSecondary)
+                    .frame(width: 28, height: 28)
+                    .background(Color.surfaceSecondary)
+                    .clipShape(Circle())
                     .animation(.easeInOut(duration: 0.2), value: isExpanded)
             }
-            .frame(minHeight: 56)
+            .frame(minHeight: 60)
             .padding(.horizontal, 16)
             .contentShape(Rectangle())
             .onTapGesture(perform: onTap)
@@ -68,5 +86,6 @@ struct ExerciseRowView: View {
                 ))
             }
         }
+        .padding(.vertical, 4)
     }
 }

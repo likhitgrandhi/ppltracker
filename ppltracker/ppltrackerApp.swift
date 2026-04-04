@@ -7,9 +7,13 @@
 
 import SwiftUI
 import SwiftData
+import CoreText
 
 @main
 struct ppltrackerApp: App {
+    init() {
+        registerFonts()
+    }
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             WorkoutDay.self,
@@ -23,6 +27,20 @@ struct ppltrackerApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+
+    private func registerFonts() {
+        let fontNames = [
+            "Inter_24pt-Regular",
+            "Inter_24pt-Medium",
+            "Inter_24pt-SemiBold",
+            "Inter_24pt-Bold",
+            "Disket-Mono-Bold",
+        ]
+        for name in fontNames {
+            guard let url = Bundle.main.url(forResource: name, withExtension: "ttf") else { continue }
+            CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        }
+    }
 
     var body: some Scene {
         WindowGroup {

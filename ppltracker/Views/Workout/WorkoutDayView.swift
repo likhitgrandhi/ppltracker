@@ -18,7 +18,7 @@ struct WorkoutDayView: View {
         ScrollView {
             VStack(spacing: 0) {
                 // Top: Equipment toggle + progress
-                VStack(spacing: 12) {
+                VStack(spacing: 16) {
                     EquipmentToggleView(mode: $viewModel.equipmentMode, accentColor: accentColor)
 
                     HStack {
@@ -34,12 +34,12 @@ struct WorkoutDayView: View {
                         accentColor: accentColor
                     )
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
-                .padding(.bottom, 16)
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
+                .padding(.bottom, 20)
 
                 // Exercise list
-                VStack(spacing: 8) {
+                VStack(spacing: 12) {
                     ForEach(exercises) { exercise in
                         ExerciseRowView(
                             exercise: exercise,
@@ -58,7 +58,7 @@ struct WorkoutDayView: View {
                             }
                         )
                         .cardStyle()
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
                     }
                 }
                 .padding(.bottom, 32)
@@ -90,4 +90,3 @@ struct WorkoutDayView: View {
         }
     }
 }
-
